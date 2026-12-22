@@ -181,20 +181,63 @@ footer{
 }
 footer a{color:var(--suave)}
 
-/* ---------- titulo principal y WhatsApp flotante ---------- */
+/* ---------- titulo principal ---------- */
 h1{
   font-family:Karla,sans-serif; font-weight:500; font-size:1.05rem; line-height:1.5;
   text-align:center; color:var(--suave); margin:0 0 1.6rem; text-wrap:balance;
 }
-.flotante{display:none}
+/* ---------- barra de contacto fija al pie ---------- */
+body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+.barra{
+  position:fixed; z-index:10; left:0; right:0; bottom:0;
+  background:var(--papel); border-top:1px solid var(--linea);
+  box-shadow:0 -6px 24px rgba(26,22,19,.09);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+}
+.barra-fila{max-width:760px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px}
+.barra a{
+  display:inline-flex; align-items:center; justify-content:center; gap:.6rem; min-height:56px;
+  color:var(--tinta); text-decoration:none; font-weight:600; font-size:.95rem; line-height:1.25;
+  transition:background-color .2s, color .2s;
+}
+.barra a:hover{color:var(--taupe)}
+.barra a:focus-visible{outline:2px solid var(--taupe); outline-offset:3px}
+.barra .b-wa{min-height:48px; padding:0 1.4rem; border-radius:2px; background:var(--tinta); color:var(--crema)}
+.barra .b-wa:hover{background:var(--taupe); color:var(--crema)}
+.barra svg{width:19px; height:19px; flex:none}
+.barra small{display:block; font-weight:400; font-size:.78rem; color:var(--suave)}
+/* circulo con aro: aqui va la foto de Tania (img) cuando la mande; mientras, el logo */
+.retrato{
+  position:relative; flex:none; width:50px; height:50px; padding:3px; border-radius:50%;
+  background:conic-gradient(from 210deg,#8A7A68,#D9C3A0,#B08D62,#EADBC2,#8A7A68);
+}
+.retrato>span,.retrato>img{
+  display:flex; align-items:center; justify-content:center; width:100%; height:100%; border-radius:50%;
+  border:2px solid var(--papel); background:#EFE7DA; color:#1A1613; object-fit:cover;
+}
+.retrato>span svg{width:27px; height:13px}
+.retrato>i{
+  position:absolute; right:-4px; bottom:-3px; display:flex; align-items:center; justify-content:center;
+  width:21px; height:21px; border-radius:50%; background:var(--tinta); color:var(--crema); border:2px solid var(--papel);
+}
+.retrato>i svg{width:11px; height:11px}
+.b-tel .numero{font-family:"Cormorant Garamond",Georgia,serif; font-weight:500; font-size:1.35rem; letter-spacing:.04em; white-space:nowrap}
+.b-tel .corto,.b-wa .corto{display:none}
+@media (max-width:820px){ .b-wa .largo{display:none} }
 @media (max-width:640px){
-  .flotante{
-    display:inline-flex; position:fixed; z-index:10;
-    right:16px; bottom:calc(16px + env(safe-area-inset-bottom));
-    padding:.8rem 1.25rem; box-shadow:0 4px 18px rgba(0,0,0,.22);
-  }
-  .flotante.oculto{visibility:hidden}
-  footer{padding-bottom:6rem}
+  .barra{padding-inline:12px}
+  .barra-fila{gap:6px}
+  .barra a{font-size:.88rem; gap:.5rem}
+  .barra .b-wa{padding:0 .95rem}
+  .barra small,.b-tel .numero,.b-wa .largo{display:none}
+  .b-tel .corto,.b-wa .corto{display:inline}
+  .barra .b-tel{padding:0 .3rem}
+}
+@media (max-width:360px){
+  .barra a{font-size:.82rem}
+  .b-tel .corto{display:none}
+  .barra .b-tel{min-width:44px}
+  .barra .b-tel svg{width:23px; height:23px}
 }
 @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
 </style>
@@ -451,21 +494,6 @@ h1{
     <p class="rotulo">Inscripciones</p>
     <h2>Te invito a conocer este nuevo espacio</h2>
     <p style="color:var(--suave)">Escríbeme y vemos juntas qué plan te acomoda mejor.</p>
-    <div class="botones">
-      <a class="btn btn-lleno" href="https://wa.me/56989354027" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="wa" d="M17.5 14.4c-.3-.2-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.3.2-.6.1c-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5s0-.4 0-.5-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4s.2-1.3.2-1.4c-.1-.1-.3-.2-.6-.3M12 2C6.5 2 2 6.5 2 12c0 2.1.6 4.1 1.6 5.8L2 22l4.3-1.6C8 21.4 10 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2"/></svg>
-        Escribir por WhatsApp
-      </a>
-      <a class="btn btn-linea" href="https://www.instagram.com/yogaypilates_taniarojas" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <rect x="2.5" y="2.5" width="19" height="19" rx="5.4"/>
-          <circle cx="12" cy="12" r="4.2"/>
-          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/>
-        </svg>
-        Instagram
-      </a>
-    </div>
-    <a class="tel" href="tel:+56989354027">+569 8935 4027</a>
   </div>
 </section>
 
@@ -481,25 +509,25 @@ h1{
   </div>
 </footer>
 
-<a class="btn btn-lleno flotante" href="https://wa.me/56989354027?text=Hola%20Tania%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20clases" target="_blank" rel="noopener" aria-label="Escribir a Tania por WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>
-  WhatsApp
-</a>
-<script>
-/* El boton flotante se esconde cuando ya hay otro boton de WhatsApp a la vista */
-(function(){
-  var flotante = document.querySelector('.flotante');
-  if (!('IntersectionObserver' in window)) return;
-  var visibles = new Set();
-  var obs = new IntersectionObserver(function(entradas){
-    entradas.forEach(function(e){
-      if (e.isIntersecting) visibles.add(e.target); else visibles.delete(e.target);
-    });
-    flotante.classList.toggle('oculto', visibles.size > 0);
-  });
-  document.querySelectorAll('.botones .btn-lleno').forEach(function(b){ obs.observe(b); });
-})();
-</script>
+<nav class="barra" aria-label="Contacto">
+  <div class="barra-fila">
+    <a class="b-wa" href="https://wa.me/56989354027?text=Hola%20Tania%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20clases" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="wa" d="M17.5 14.4c-.3-.2-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.3.2-.6.1c-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5s0-.4 0-.5-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4s.2-1.3.2-1.4c-.1-.1-.3-.2-.6-.3M12 2C6.5 2 2 6.5 2 12c0 2.1.6 4.1 1.6 5.8L2 22l4.3-1.6C8 21.4 10 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2"/></svg>
+      <span><span class="largo">Escribir por </span>WhatsApp</span>
+    </a>
+    <a class="b-ig" href="https://www.instagram.com/yogaypilates_taniarojas" target="_blank" rel="noopener">
+      <span class="retrato" aria-hidden="true">
+        <span><svg viewBox="0 0 40 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 9C2 9 9 2.5 20 2.5S38 9 38 9 31 15.5 20 15.5 2 9 2 9Z"/><path d="M2 2.5 9.5 9 2 15.5"/></svg></span>
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="2.5" y="2.5" width="19" height="19" rx="5.4"/><circle cx="12" cy="12" r="4.2"/></svg></i>
+      </span>
+      <span>Instagram<small>@yogaypilates_taniarojas</small></span>
+    </a>
+    <a class="b-tel" href="tel:+56989354027" aria-label="Llamar al +569 8935 4027">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.6a12 12 0 0 0 5.9 5.9L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>
+      <span class="numero">+569 8935 4027</span><span class="corto">Llamar</span>
+    </a>
+  </div>
+</nav>
 
 </body>
 </html>
