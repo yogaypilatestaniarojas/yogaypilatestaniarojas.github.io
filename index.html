@@ -4,13 +4,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yoga &amp; Pilates Tania Rojas — Chicureo</title>
-<meta name="description" content="Estudio de yoga, pilates e hipopresivos en Avenida Chicureo 3000, Colina. Clases y planes mensuales, semestrales y anuales. Inscripciones al +569 8935 4027.">
+<meta name="description" content="Estudio de yoga, pilates, AeroYoga, hipopresivos y pilates para adulto mayor en Avenida Chicureo 3000, Colina. Horarios y valores. Inscripciones al +569 8935 4027.">
 <link rel="canonical" href="https://taniarojasyoga.com/">
 <meta property="og:title" content="Yoga &amp; Pilates Tania Rojas — Chicureo">
-<meta property="og:description" content="Un espacio creado para ti. Yoga, pilates e hipopresivos en Avenida Chicureo 3000.">
+<meta property="og:description" content="Un espacio creado para ti. Yoga, pilates, AeroYoga e hipopresivos en Avenida Chicureo 3000.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://taniarojasyoga.com/">
 <meta property="og:locale" content="es_CL">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ExerciseGym",
+  "name": "Yoga & Pilates Tania Rojas",
+  "url": "https://taniarojasyoga.com/",
+  "telephone": "+56989354027",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Avenida Chicureo 3000",
+    "addressLocality": "Colina",
+    "addressRegion": "Región Metropolitana",
+    "addressCountry": "CL"
+  },
+  "sameAs": [
+    "https://www.instagram.com/yogaypilates_taniarojas",
+    "https://www.tiktok.com/@yoga_by_tania_rojas_"
+  ],
+  "priceRange": "$10.000 - $156.000"
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Karla:wght@400;500;600&display=swap">
@@ -90,7 +112,9 @@ p:last-child{margin-bottom:0}
 
 /* ---------- disciplinas ---------- */
 .discs{display:grid; gap:1px; background:var(--linea-fina); border-block:1px solid var(--linea)}
-@media (min-width:640px){ .discs{grid-template-columns:repeat(3,1fr)} }
+@media (min-width:640px){
+  .discs{grid-template-columns:repeat(3,1fr)}
+}
 .disc{background:var(--papel); padding:1.9rem 1.6rem; text-align:center}
 .disc h3{
   font-family:"Cormorant Garamond",Georgia,serif; font-weight:500;
@@ -110,7 +134,7 @@ thead th{
 }
 td{font-variant-numeric:tabular-nums; color:var(--suave)}
 td:first-child{color:var(--tinta)}
-tbody tr:last-child td{border-bottom:0}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 @media (max-width:560px){
   table{min-width:0; font-size:.82rem}
   th,td{padding:.6rem .3rem}
@@ -119,6 +143,17 @@ tbody tr:last-child td{border-bottom:0}
 .destacada th,.destacada td{background:color-mix(in srgb, var(--taupe) 8%, transparent)}
 .nota-precio{font-size:.87rem; color:var(--suave); margin-top:1.1rem}
 .nota-precio strong{color:var(--tinta); font-weight:600}
+/* ---------- horario semanal ---------- */
+.semana{display:grid; gap:2rem 2.4rem; margin-top:1.8rem}
+@media (min-width:640px){ .semana{grid-template-columns:repeat(2,1fr)} }
+.dia h3{
+  font-family:"Cormorant Garamond",Georgia,serif; font-weight:500; font-size:1.35rem;
+  line-height:1.2; margin:0 0 .4rem; padding-bottom:.5rem; border-bottom:1px solid var(--linea);
+}
+.dia ul{list-style:none; margin:0; padding:0; font-size:.95rem}
+.dia li{display:flex; gap:1rem; padding:.42rem 0; border-bottom:1px solid var(--linea-fina)}
+.dia li:last-child{border-bottom:0}
+.dia time{flex:0 0 3.2rem; color:var(--suave); font-variant-numeric:tabular-nums}
 /* ---------- contacto ---------- */
 .cierre{text-align:center; padding-block:clamp(3rem,8vw,4.5rem)}
 .botones{display:flex; flex-wrap:wrap; gap:.75rem; justify-content:center; margin-top:1.7rem}
@@ -144,6 +179,22 @@ footer{
   text-align:center; color:var(--suave); font-size:.85rem;
 }
 footer a{color:var(--suave)}
+
+/* ---------- titulo principal y WhatsApp flotante ---------- */
+h1{
+  font-family:Karla,sans-serif; font-weight:500; font-size:1.05rem; line-height:1.5;
+  text-align:center; color:var(--suave); margin:0 0 1.6rem; text-wrap:balance;
+}
+.flotante{display:none}
+@media (max-width:640px){
+  .flotante{
+    display:inline-flex; position:fixed; z-index:10;
+    right:16px; bottom:calc(16px + env(safe-area-inset-bottom));
+    padding:.8rem 1.25rem; box-shadow:0 4px 18px rgba(0,0,0,.22);
+  }
+  .flotante.oculto{visibility:hidden}
+  footer{padding-bottom:6rem}
+}
 @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
 </style>
 </head>
@@ -165,11 +216,19 @@ footer a{color:var(--suave)}
     </div>
 
     <p class="lema">Un espacio creado para ti</p>
+    <h1>Yoga, Pilates, AeroYoga e Hipopresivos en Chicureo</h1>
 
     <p class="donde">
       Avenida Chicureo 3000
-      <small>Atrás de librería Gandhi · Chicureo, Colina</small>
+      <small>Atrás de librería Gandhi · Chicureo, Colina<br>Con estacionamiento</small>
     </p>
+    <div class="botones">
+      <a class="btn btn-lleno" href="https://wa.me/56989354027?text=Hola%20Tania%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20clases" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>
+        Escribir por WhatsApp
+      </a>
+      <a class="btn btn-linea" href="https://boxmagic.cl/sport_page/YogaPilatesTaniaRojas13" target="_blank" rel="noopener">Reservar clase</a>
+    </div>
   </div>
 </header>
 
@@ -195,6 +254,18 @@ footer a{color:var(--suave)}
     <h3>Hipopresivos</h3>
     <p>Planes HIPO PLUS e HIPO FULL, de 4 a 8 clases. Disponibles presencial y online.</p>
   </article>
+  <article class="disc">
+    <h3>AeroYoga</h3>
+    <p>Yoga en columpio, en el Salón Aire. Clases de martes a sábado.</p>
+  </article>
+  <article class="disc">
+    <h3>Pilates adulto mayor</h3>
+    <p>Pilates funcional para personas mayores. Clases martes, jueves y viernes.</p>
+  </article>
+  <article class="disc">
+    <h3>Yoga Balance</h3>
+    <p>Equilibrio, estabilidad, fuerza y control corporal. Sábados, 75 minutos.</p>
+  </article>
 </div>
 
 <section>
@@ -208,6 +279,7 @@ footer a{color:var(--suave)}
           <tr><th scope="col">Plan</th><th scope="col">Mensual</th><th scope="col">Semestral</th><th scope="col">Anual</th></tr>
         </thead>
         <tbody>
+          <tr><th scope="row">Primera experiencia</th><td>Gratis</td><td>—</td><td>—</td></tr>
           <tr><th scope="row">1 clase sin plan</th><td>$15.000</td><td>—</td><td>—</td></tr>
           <tr><th scope="row">4 clases al mes</th><td>$50.000</td><td>$240.000</td><td>$420.000</td></tr>
           <tr><th scope="row">8 clases al mes</th><td>$70.000</td><td>$390.000</td><td>$744.000</td></tr>
@@ -223,9 +295,151 @@ footer a{color:var(--suave)}
       <strong>Full Pass</strong> en $80.000 semestral y $75.000 anual.
     </p>
     <p class="nota-precio">
+      <strong>Yoga Balance, sábados:</strong> clase única $10.000 · 4 sábados al mes $52.000 ·
+      clase adicional para practicantes activos $7.000.
+    </p>
+    <p class="nota-precio">
       <strong>Hipopresivos:</strong> HIPO PLUS y HIPO FULL, de 4 a 8 clases. Consulta el
       PLUS incluido en tu plan contratado, o el plan exclusivo presencial u online.
     </p>
+  </div>
+</section>
+
+<hr>
+
+<section>
+  <div class="env">
+    <p class="rotulo">Valores</p>
+    <h2>Planes de AeroYoga</h2>
+    <div class="tabla-env">
+      <table>
+        <caption>Valores de AeroYoga en pesos chilenos</caption>
+        <thead>
+          <tr><th scope="col">Plan</th><th scope="col">Mensual</th><th scope="col">Trimestral</th><th scope="col">Semestral</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Primera experiencia</th><td>$10.000</td><td>—</td><td>—</td></tr>
+          <tr><th scope="row">1 clase sin plan</th><td>$16.000</td><td>—</td><td>—</td></tr>
+          <tr><th scope="row">4 clases al mes</th><td>$60.000</td><td>$150.000</td><td>$255.000</td></tr>
+          <tr><th scope="row">8 clases al mes</th><td>$112.000</td><td>$280.000</td><td>$480.000</td></tr>
+          <tr><th scope="row">12 clases al mes</th><td>$156.000</td><td>$390.000</td><td>$690.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota-precio">
+      <strong>18% de descuento</strong> en todas las membresías de AeroYoga para practicantes
+      activos de yoga y pilates. Solicita tu código por WhatsApp o Instagram.
+    </p>
+  </div>
+</section>
+
+<hr>
+
+<section>
+  <div class="env">
+    <p class="rotulo">Valores</p>
+    <h2>Planes de pilates adulto mayor</h2>
+    <div class="tabla-env">
+      <table>
+        <caption>Valores de pilates adulto mayor en pesos chilenos</caption>
+        <thead>
+          <tr><th scope="col">Plan</th><th scope="col">Mensual</th><th scope="col">Trimestral</th><th scope="col">Semestral</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1 clase semanal</th><td>$20.000</td><td>$45.000</td><td>$90.000</td></tr>
+          <tr><th scope="row">2 clases semanales</th><td>$30.000</td><td>$75.000</td><td>$150.000</td></tr>
+          <tr><th scope="row">3 clases semanales</th><td>$40.000</td><td>$105.000</td><td>$210.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota-precio">
+      Se sugiere traer tu propio mat. No se dictan clases en feriados, con corte de luz
+      ni en condiciones climáticas extremas.
+    </p>
+  </div>
+</section>
+
+<hr>
+
+<section>
+  <div class="env">
+    <p class="rotulo">Horarios</p>
+    <h2>Horario semanal</h2>
+    <div class="semana">
+      <div class="dia">
+        <h3>Lunes</h3>
+        <ul>
+          <li><time>07:30</time><span>Pilates</span></li>
+          <li><time>09:00</time><span>Pilates</span></li>
+          <li><time>10:30</time><span>Pilates</span></li>
+          <li><time>19:30</time><span>Pilates</span></li>
+        </ul>
+      </div>
+      <div class="dia">
+        <h3>Martes</h3>
+        <ul>
+          <li><time>07:30</time><span>Yoga</span></li>
+          <li><time>09:00</time><span>Yoga</span></li>
+          <li><time>10:30</time><span>Yoga</span></li>
+          <li><time>10:30</time><span>AeroYoga</span></li>
+          <li><time>12:00</time><span>Pilates adulto mayor</span></li>
+          <li><time>13:00</time><span>Pilates adulto mayor</span></li>
+          <li><time>18:00</time><span>Yoga Vinyasa</span></li>
+          <li><time>19:20</time><span>AeroYoga</span></li>
+          <li><time>20:10</time><span>Pilates funcional</span></li>
+        </ul>
+      </div>
+      <div class="dia">
+        <h3>Miércoles</h3>
+        <ul>
+          <li><time>07:30</time><span>Pilates</span></li>
+          <li><time>09:00</time><span>Pilates</span></li>
+          <li><time>09:30</time><span>AeroYoga</span></li>
+          <li><time>10:30</time><span>Pilates</span></li>
+          <li><time>12:00</time><span>AeroYoga</span></li>
+          <li><time>18:00</time><span>Yoga Vinyasa</span></li>
+          <li><time>19:30</time><span>Pilates</span></li>
+        </ul>
+      </div>
+      <div class="dia">
+        <h3>Jueves</h3>
+        <ul>
+          <li><time>07:30</time><span>Yoga Vinyasa</span></li>
+          <li><time>09:00</time><span>Yoga</span></li>
+          <li><time>10:30</time><span>Yoga</span></li>
+          <li><time>10:30</time><span>AeroYoga</span></li>
+          <li><time>12:00</time><span>Pilates adulto mayor</span></li>
+          <li><time>13:00</time><span>Pilates adulto mayor</span></li>
+          <li><time>19:00</time><span>Yoga Vinyasa</span></li>
+          <li><time>19:30</time><span>AeroYoga</span></li>
+          <li><time>20:10</time><span>Pilates funcional</span></li>
+        </ul>
+      </div>
+      <div class="dia">
+        <h3>Viernes</h3>
+        <ul>
+          <li><time>09:00</time><span>Pilates</span></li>
+          <li><time>09:30</time><span>AeroYoga</span></li>
+          <li><time>10:30</time><span>Yoga</span></li>
+          <li><time>11:30</time><span>Pilates adulto mayor</span></li>
+          <li><time>19:00</time><span>Yoga</span></li>
+        </ul>
+      </div>
+      <div class="dia">
+        <h3>Sábado</h3>
+        <ul>
+          <li><time>10:30</time><span>Yoga Balance (hasta 11:45)</span></li>
+          <li><time>10:30</time><span>AeroYoga</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="nota-precio">
+      Las clases duran 60 minutos, salvo Yoga Balance. En feriados el horario puede cambiar:
+      revisa los cupos del día antes de venir. Hipopresivos, consultar por WhatsApp.
+    </p>
+    <div class="botones">
+      <a class="btn btn-linea" href="https://boxmagic.cl/sport_page/YogaPilatesTaniaRojas13" target="_blank" rel="noopener">Ver cupos y reservar</a>
+    </div>
   </div>
 </section>
 
@@ -238,7 +452,7 @@ footer a{color:var(--suave)}
     <p style="color:var(--suave)">Escríbeme y vemos juntas qué plan te acomoda mejor.</p>
     <div class="botones">
       <a class="btn btn-lleno" href="https://wa.me/56989354027" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.3.2-.6.1c-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5s0-.4 0-.5-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4s.2-1.3.2-1.4c-.1-.1-.3-.2-.6-.3M12 2C6.5 2 2 6.5 2 12c0 2.1.6 4.1 1.6 5.8L2 22l4.3-1.6C8 21.4 10 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="wa" d="M17.5 14.4c-.3-.2-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.3.2-.6.1c-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5s0-.4 0-.5-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4s.2-1.3.2-1.4c-.1-.1-.3-.2-.6-.3M12 2C6.5 2 2 6.5 2 12c0 2.1.6 4.1 1.6 5.8L2 22l4.3-1.6C8 21.4 10 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2"/></svg>
         Escribir por WhatsApp
       </a>
       <a class="btn btn-linea" href="https://www.instagram.com/yogaypilates_taniarojas" target="_blank" rel="noopener">
@@ -259,10 +473,32 @@ footer a{color:var(--suave)}
     <p style="margin:0">
       Yoga &amp; Pilates · Tania Rojas<br>
       Avenida Chicureo 3000, atrás de librería Gandhi · Chicureo, Colina<br>
-      <a href="https://www.instagram.com/yogaypilates_taniarojas" target="_blank" rel="noopener">@yogaypilates_taniarojas</a>
+      <a href="https://www.instagram.com/yogaypilates_taniarojas" target="_blank" rel="noopener">@yogaypilates_taniarojas</a> ·
+      <a href="https://www.tiktok.com/@yoga_by_tania_rojas_" target="_blank" rel="noopener">TikTok</a> ·
+      <a href="https://boxmagic.cl/sport_page/YogaPilatesTaniaRojas13" target="_blank" rel="noopener">Reservas</a>
     </p>
   </div>
 </footer>
+
+<a class="btn btn-lleno flotante" href="https://wa.me/56989354027?text=Hola%20Tania%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20clases" target="_blank" rel="noopener" aria-label="Escribir a Tania por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>
+  WhatsApp
+</a>
+<script>
+/* El boton flotante se esconde cuando ya hay otro boton de WhatsApp a la vista */
+(function(){
+  var flotante = document.querySelector('.flotante');
+  if (!('IntersectionObserver' in window)) return;
+  var visibles = new Set();
+  var obs = new IntersectionObserver(function(entradas){
+    entradas.forEach(function(e){
+      if (e.isIntersecting) visibles.add(e.target); else visibles.delete(e.target);
+    });
+    flotante.classList.toggle('oculto', visibles.size > 0);
+  });
+  document.querySelectorAll('.botones .btn-lleno').forEach(function(b){ obs.observe(b); });
+})();
+</script>
 
 </body>
 </html>
